@@ -227,6 +227,3 @@ Os trunks agora são as interfaces lógicas **Po1** e **Po2** (802.1q, VLANs 10,
 Origem no SW-EDGE-01 e destino no SW-EDGE-04. O caminho passa por SW-DIST-01 → **Po2** → SW-CORE-01 → **Po1** → SW-CORE-02 → **Po2** → SW-DIST-02 → SW-EDGE-04. O `ping` tem 0% de perda e o `tracert` alcança o destino em 1 salto, porque toda a comunicação é de camada 2 dentro da VLAN 10.
 
 ![ping e tracert](evidencias/ping-tracert-pc1-pc4.jpg)
-
-## 8. Conclusão
-Foram criados os EtherChannels LACP **Po1** (4 Gbps, entre os núcleos) e **Po2** (2 Gbps, entre cada núcleo e sua distribuição), configurados como trunk 802.1Q para as VLANs 10 e 20. O `show etherchannel summary` confirma todos os membros agregados. Os testes de ping e tracert validam a comunicação completa entre ramos opostos da rede.
